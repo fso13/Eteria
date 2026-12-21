@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 10
 title: "Храмы Солнцеграда"
 ---
 
@@ -457,4 +457,4 @@ title: "Храмы Солнцеграда"
 
 ---
 
-[← Глава 7. Лавки](./glava-7-lavki.md) · [К содержанию](./_index.md) · [Далее: Культ «Сынов Безмолвного Шепота» →](./kult-synov-bezmolvnogo-shepota.md)
+[← Глава 9. Лавки](./glava-9-lavki.md) · [К содержанию](./_index.md) · [Далее: Культ «Сынов Безмолвного Шепота» →](./kult-synov-bezmolvnogo-shepota.md)
