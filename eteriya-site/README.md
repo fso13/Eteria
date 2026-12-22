@@ -74,8 +74,23 @@ eteriya-site/
     fonts/
     media/                — оптимизированные иллюстрации
   build.py                — сборщик
+  requirements.txt        — Python-зависимости для CI
+  .nojekyll               — отключает Jekyll-обработку GitHub Pages
   README.md
 ```
+
+## Деплой на GitHub Pages
+
+Автоматический деплой настроен в [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
+
+- Запускается при push в `master` и вручную через **Actions → Deploy site to GitHub Pages → Run workflow**.
+- Устанавливает Python 3.12 и зависимости из `eteriya-site/requirements.txt`.
+- Заново собирает сайт командой `python eteriya-site/build.py`.
+- Собирает чистый Pages Artifact (`index.html`, `guide/`, `campaign/`, `assets/`, `.nojekyll`) и публикует его через GitHub Pages.
+
+В **Settings → Pages → Build and deployment → Source** должен быть выбран **GitHub Actions**. Workflow пытается включить Pages автоматически (`enablement: true`); если политика репозитория это запрещает, включите Pages вручную.
+
+После публикации сайт доступен по адресу: <https://fso13.github.io/Eteria/>.
 
 ## Оформление
 
