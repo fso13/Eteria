@@ -3,7 +3,7 @@ order: 2
 title: "Глава 2. География Этерии"
 ---
 
-![Политическая карта Этерии](./eteriya-lor.png){width=1200px height=616px}
+![Политическая карта Этерии](./eteriya-lor.png){width=1200px height=514px}
 
 [Открыть карту в полном размере](./eteriya-lor.png)
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#1d2e45"/>
+      <stop offset="1" stop-color="#0a111c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1d596"/>
+      <stop offset=".55" stop-color="#cda35d"/>
+      <stop offset="1" stop-color="#8a6331"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#g)" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="48" cy="48" r="37" fill="none" stroke="#cda35d" stroke-opacity=".34" stroke-width="1"/>
+  <g stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round">
+    <path d="M48 9v9M48 78v9M9 48h9M78 48h9"/>
+    <path d="M20.5 20.5l6.4 6.4M69.1 69.1l6.4 6.4M75.5 20.5l-6.4 6.4M26.9 69.1l-6.4 6.4"/>
+    <path d="M34 21.4l4 7.3M58 67.3l4 7.3M21.4 34l7.3 4M67.3 58l7.3 4"/>
+  </g>
+  <g fill="none" stroke="#6ba7b5" stroke-width="2" stroke-linecap="round">
+    <path d="M48 34v28M35 48h26"/>
+  </g>
+  <circle cx="48" cy="48" r="5.2" fill="#0a111c" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="48" cy="48" r="1.8" fill="#e9c77f"/>
+  <path d="M48 15l7.2 22.8L48 34l-7.2 3.8z" fill="#f1d596" opacity=".9"/>
+  <path d="M48 81l-7.2-22.8L48 62l7.2-3.8z" fill="#8a6331" opacity=".9"/>
+</svg>
