@@ -73,7 +73,8 @@
 
   var sectionLabels = {
     guide: "Путеводитель по Этерии",
-    campaign: "Тени над Конклавом"
+    campaign: "Тени над Конклавом",
+    editor: "Редактор приключений"
   };
 
   function norm(value) {

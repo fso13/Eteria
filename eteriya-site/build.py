@@ -98,6 +98,7 @@ class Page:
 
 
 SECTIONS = [Section(**d) for d in SECTION_DEFS]
+EDITOR_URL = "editor/index.html"
 PAGE_MAP: dict[Path, Page] = {}
 DIR_INDEX_MAP: dict[Path, Page] = {}
 IMAGE_URL_MAP: dict[Path, str] = {}
@@ -661,6 +662,15 @@ def write_search_index() -> None:
                     "h": flatten_toc(page.toc_tokens),
                 }
             )
+    entries.append(
+        {
+            "u": EDITOR_URL,
+            "t": "Редактор приключений",
+            "s": "editor",
+            "x": "Соберите ветвящийся квест в визуальном графе: сцены, НПС, реплики, проверки, условия, финалы, прохождение, экспорт и импорт. Полная кампания «Тени над Конклавом» уже внутри.",
+            "h": ["Графы квестов", "НПС и реплики", "Прохождение", "Экспорт и импорт"],
+        }
+    )
     payload = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
     (SITE / "assets" / "js" / "search-index.js").write_text(
         "window.ETERIA_SEARCH=" + payload + ";\n",
@@ -718,6 +728,7 @@ def topbar_html(
     home_href: str,
     guide_href: str,
     campaign_href: str,
+    editor_href: str,
     sigil_href: str,
     active: str,
     show_menu: bool,
@@ -750,6 +761,7 @@ def topbar_html(
         {nav_link(home_href, "home", "Главная")}
         {nav_link(guide_href, "guide", "Путеводитель")}
         {nav_link(campaign_href, "campaign", "Тени над Конклавом")}
+        {nav_link(editor_href, "editor", "Редактор")}
       </nav>
       <div class="top-actions">
         {menu}
@@ -769,8 +781,20 @@ def sidebar_html(
     *,
     section_href: str,
     section_title: str,
+    editor_href: str,
 ) -> str:
     tree = render_tree(page.section.root.children, page)
+    tool = ""
+    if page.section.key == "campaign":
+        tool = (
+            '      <a class="side-tool" href="'
+            + html.escape(editor_href, quote=True)
+            + '">\n'
+            + '        <span class="side-tool-kicker">Инструмент мастера</span>\n'
+            + '        <span class="side-tool-title">Редактор приключений</span>\n'
+            + '        <span class="side-tool-note">Графы квестов, НПС и развилки →</span>\n'
+            + '      </a>\n'
+        )
     return f"""  <aside class="sidebar" id="sidebar" aria-label="Содержание раздела">
     <div class="sidebar-close-row">
       <button class="icon-btn" id="nav-close" type="button" aria-label="Закрыть содержание">×</button>
@@ -778,7 +802,7 @@ def sidebar_html(
     <div class="sidebar-card">
       <div class="eyebrow">Раздел</div>
       <a class="side-section" href="{html.escape(section_href, quote=True)}">{html.escape(section_title)}</a>
-      <nav class="tree" aria-label="Страницы раздела">{tree}</nav>
+{tool}      <nav class="tree" aria-label="Страницы раздела">{tree}</nav>
     </div>
   </aside>
 """
@@ -851,7 +875,14 @@ def overlays_html() -> str:
 """
 
 
-def footer_html(*, home_href: str, guide_href: str, campaign_href: str, sigil_href: str) -> str:
+def footer_html(
+    *,
+    home_href: str,
+    guide_href: str,
+    campaign_href: str,
+    editor_href: str,
+    sigil_href: str,
+) -> str:
     return f"""  <footer class="site-footer">
     <div class="footer-inner">
       <div>
@@ -865,6 +896,7 @@ def footer_html(*, home_href: str, guide_href: str, campaign_href: str, sigil_hr
         <a href="{html.escape(home_href, quote=True)}">Главная</a>
         <a href="{html.escape(guide_href, quote=True)}">Путеводитель</a>
         <a href="{html.escape(campaign_href, quote=True)}">Тени над Конклавом</a>
+        <a href="{html.escape(editor_href, quote=True)}">Редактор приключений</a>
       </nav>
     </div>
   </footer>
@@ -880,6 +912,7 @@ def article_page_html(page: Page) -> str:
     home_href = rel_url(page.url, "index.html")
     guide_href = rel_url(page.url, "guide/index.html")
     campaign_href = rel_url(page.url, "campaign/index.html")
+    editor_href = rel_url(page.url, EDITOR_URL)
     section_href = rel_url(page.url, page.section.root.url)
     sigil_href = rel_url(page.url, "assets/img/sigil.svg")
 
@@ -897,11 +930,17 @@ def article_page_html(page: Page) -> str:
         home_href=home_href,
         guide_href=guide_href,
         campaign_href=campaign_href,
+        editor_href=editor_href,
         sigil_href=sigil_href,
         active=page.section.key,
         show_menu=True,
     )
-    sidebar = sidebar_html(page, section_href=section_href, section_title=page.section.title)
+    sidebar = sidebar_html(
+        page,
+        section_href=section_href,
+        section_title=page.section.title,
+        editor_href=editor_href,
+    )
     toc = ""
     if page.toc_html:
         toc = (
@@ -915,6 +954,7 @@ def article_page_html(page: Page) -> str:
         home_href=home_href,
         guide_href=guide_href,
         campaign_href=campaign_href,
+        editor_href=editor_href,
         sigil_href=sigil_href,
     )
 
@@ -1004,6 +1044,7 @@ def home_page_html() -> str:
 
     guide_href = rel_url(home_url, guide.root.url)
     campaign_href = rel_url(home_url, campaign.root.url)
+    editor_href = EDITOR_URL
     geography_page = find_page(guide, "glava-2-geografiya-eterii.md")
     geography_href = rel_url(home_url, geography_page.url)
 
@@ -1011,6 +1052,7 @@ def home_page_html() -> str:
         home_href=home_href,
         guide_href=guide_href,
         campaign_href=campaign_href,
+        editor_href=editor_href,
         sigil_href=sigil_href,
         active="home",
         show_menu=False,
@@ -1027,6 +1069,7 @@ def home_page_html() -> str:
         home_href=home_href,
         guide_href=guide_href,
         campaign_href=campaign_href,
+        editor_href=editor_href,
         sigil_href=sigil_href,
     )
 
@@ -1058,6 +1101,7 @@ def home_page_html() -> str:
       <div class="home-actions">
         <a class="btn btn-primary" href="{html.escape(guide_href, quote=True)}">Открыть путеводитель</a>
         <a class="btn" href="{html.escape(campaign_href, quote=True)}">Начать приключение</a>
+        <a class="btn" href="{html.escape(editor_href, quote=True)}">Редактор приключений</a>
       </div>
       <form class="hero-search" id="hero-search" role="search">
         <input type="search" name="q" placeholder="Поиск по Этерии..." aria-label="Поиск по Этерии">
@@ -1113,6 +1157,16 @@ def home_page_html() -> str:
     </div>
   </section>
 {map_panel}
+  <section class="home-section" aria-labelledby="editor-title">
+    <div class="editor-callout">
+      <div class="editor-callout-copy">
+        <div class="eyebrow">Инструмент мастера</div>
+        <h2 id="editor-title">Редактор приключений</h2>
+        <p>Соберите квест в наглядный граф: сцены, НПС, реплики, проверки, условия и финалы. Полная кампания «Тени над Конклавом» уже внутри — откройте любой квест, измените ветку и пройдите её в режиме проверки.</p>
+      </div>
+      <a class="btn btn-primary" href="{html.escape(editor_href, quote=True)}">Открыть редактор →</a>
+    </div>
+  </section>
   <section class="home-quote" aria-label="Слова Люциана вал'Мора">
     <div class="home-quote-inner">
       <div class="eyebrow">Из речи Архиканцлера</div>

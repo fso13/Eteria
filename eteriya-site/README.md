@@ -1,17 +1,19 @@
-# Этерия — статичный сайт путеводителя и кампании
+# Этерия — статичный сайт путеводителя, кампании и редактора приключений
 
 Сайт собран из markdown-материалов проекта:
 
 - `eteriya-lor` — путеводитель по миру;
 - `teni-nad-konklavom` — кампания «Тени над Конклавом».
+- `eteriya-site/quest-editor` — исходники редактора приключений; его готовая сборка лежит в `eteriya-site/editor/`.
 
-Открыть сайт можно без сервера: двойным щелчком по `index.html` или по ссылке `file:///Users/rudenkodmitry/Documents/gramax/default/Eteria/eteriya-site/index.html`.
+Текстовые разделы сайта можно открыть без сервера: двойным щелчком по `index.html` или по ссылке `file:///Users/rudenkodmitry/Documents/gramax/default/Eteria/eteriya-site/index.html`. Для работы редактора нужен HTTP-сервер (локальный предпросмотр или GitHub Pages): браузеры не загружают его модули по `file://`.
 
 ## Что внутри
 
 - 21 страница путеводителя и 118 страниц кампании;
+- раздел **«Редактор»** — полноэкранный визуальный редактор приключений с уже загруженной кампанией «Тени над Конклавом»;
 - боковое дерево разделов, хлебные крошки и оглавление статьи;
-- полнотекстовый поиск по всем 139 страницам, работающий офлайн;
+- полнотекстовый поиск по всем 139 страницам и разделу «Редактор», работающий офлайн;
 - лайтбокс для иллюстраций;
 - адаптивная вёрстка для десктопа, планшета и телефона;
 - локальные шрифты: DiabloExocet Cyr для логотипа и заголовка, Yeseva One, Ruslan Display и Cinzel;
@@ -25,13 +27,23 @@
 python3 eteriya-site/build.py
 ```
 
+После изменений в исходниках редактора соберите его заново:
+
+```bash
+cd eteriya-site/quest-editor
+npm ci
+npm run build
+```
+
+Сборка автоматически кладётся в `eteriya-site/editor/`. Сайт ссылается на неё из верхнего меню, с главной страницы, из подвала и из боковой панели страниц кампании.
+
 Повторно оптимизировать все картинки:
 
 ```bash
 python3 eteriya-site/build.py --force-images
 ```
 
-Скрипт не изменяет исходные статьи. Он заново создаёт `index.html`, каталоги `guide/` и `campaign/`, поисковый индекс и обновляет `assets/media/` по мере необходимости.
+Скрипт не изменяет исходные статьи. Он заново создаёт `index.html`, каталоги `guide/` и `campaign/`, поисковый индекс и обновляет `assets/media/` по мере необходимости. Каталог `editor/` собирается отдельно из `quest-editor/` и не удаляется сборщиком сайта.
 
 ### Зависимости
 
@@ -40,7 +52,8 @@ Python 3.10+ и пакеты:
 - `PyYAML` — frontmatter;
 - `Markdown` — markdown → HTML;
 - `lxml` — постобработка HTML;
-- `Pillow` — WebP-версии иллюстраций.
+- `Pillow` — WebP-версии иллюстраций;
+- Node.js 20+ и npm — сборка редактора.
 
 ## Что умеет сборщик
 
@@ -66,6 +79,8 @@ eteriya-site/
   index.html              — главная
   guide/                  — путеводитель
   campaign/               — кампания
+  editor/                 — собранный редактор приключений (раздел «Редактор»)
+  quest-editor/           — исходники редактора
   assets/
     css/site.css
     js/site.js
@@ -85,8 +100,9 @@ eteriya-site/
 
 - Запускается при push в `master` и вручную через **Actions → Deploy site to GitHub Pages → Run workflow**.
 - Устанавливает Python 3.12 и зависимости из `eteriya-site/requirements.txt`.
+- Собирает редактор из `eteriya-site/quest-editor` командой `npm ci && npm run build`.
 - Заново собирает сайт командой `python eteriya-site/build.py`.
-- Собирает чистый Pages Artifact (`index.html`, `guide/`, `campaign/`, `assets/`, `.nojekyll`) и публикует его через GitHub Pages.
+- Собирает чистый Pages Artifact (`index.html`, `guide/`, `campaign/`, `editor/`, `assets/`, `.nojekyll`) и публикует его через GitHub Pages.
 
 В **Settings → Pages → Build and deployment → Source** должен быть выбран **GitHub Actions**. Workflow пытается включить Pages автоматически (`enablement: true`); если политика репозитория это запрещает, включите Pages вручную.
 
